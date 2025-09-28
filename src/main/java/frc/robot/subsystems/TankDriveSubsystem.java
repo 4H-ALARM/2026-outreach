@@ -7,9 +7,9 @@ package frc.robot.subsystems;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj.drive.DifferentialDrive;
 import com.revrobotics.spark.SparkMax;
-import com.revrobotics.servohub.ServoHub.ResetMode;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkBase.ResetMode;
 
 
@@ -24,7 +24,7 @@ public class TankDriveSubsystem extends SubsystemBase {
   public TankDriveSubsystem() {
     SparkMaxConfig leftConfig = new SparkMaxConfig();
     leftConfig.follow(1);
-    m_leftMotorFollow.configure(leftConfig, ResetMode.kResetSafeParamaters);
+    m_leftMotorFollow.configure(leftConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
    
 
   }
