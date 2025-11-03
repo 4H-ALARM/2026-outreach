@@ -7,6 +7,7 @@ package frc.robot.subsystems;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj.drive.DifferentialDrive;
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.SparkBase.PersistMode;
@@ -25,12 +26,28 @@ public class TankDriveSubsystem extends SubsystemBase {
     SparkMaxConfig leftConfig = new SparkMaxConfig();
     leftConfig.follow(1);
     m_leftMotorFollow.configure(leftConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-   
+    SparkMaxConfig rightConfig = new SparkMaxConfig();
+    rightConfig.follow(3);
+    m_rightMotorFollow.configure(rightConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
   }
 
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
+  }
+
+  public void arcadeDrive(double xSpeed, double zRotation) {
+    m_drive.arcadeDrive(xSpeed, zRotation);
+  }
+
+  public double getLeftEncoder(){
+    RelativeEncoder lEncoder = m_leftMotorLead.getEncoder();
+    return lEncoder.getPosition();
+  }
+
+  public double getRightEncoder(){
+    RelativeEncoder rEncoder = m_rightMotorLead.getEncoder();
+    return rEncoder.getPosition();
   }
 }
